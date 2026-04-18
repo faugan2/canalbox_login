@@ -1,0 +1,52 @@
+const axios = require('axios');
+const { wrapper } = require('axios-cookiejar-support');
+const tough = require('tough-cookie');
+const cheerio = require('cheerio');
+
+const jar = new tough.CookieJar();
+const client = wrapper(axios.create({
+  jar,
+  withCredentials: true,
+}));
+
+const BASE_URL = 'https://my.canalbox.africa';
+
+(async () => {
+  try {
+    // 1. GET /
+    await client.get(BASE_URL);
+
+    // 2. GET /login (récupérer CSRF)
+    const loginPage = await client.get(`${BASE_URL}/login`);
+
+    const $ = cheerio.load(loginPage.data);
+
+    const csrfToken = $('input[name="_csrf_token"]').val();
+
+    console.log('CSRF:', csrfToken);
+
+    // 3. POST /login
+    const params = new URLSearchParams();
+    params.append('serial', 'ALCLb3d23682');
+    params.append('_csrf_token', csrfToken);
+
+    const loginResponse = await client.post(`${BASE_URL}/login`, params, {
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded'
+      },
+      maxRedirects: 0, // pour voir le 302
+      validateStatus: status => status < 500
+    });
+
+    console.log('Login status:', loginResponse.status);
+    console.log('Redirect to:', loginResponse.headers.location);
+
+    // 4. GET /offer
+    const offerPage = await client.get(`${BASE_URL}/offer`);
+
+    console.log('Offer status:', offerPage.status);
+
+  } catch (err) {
+    console.error(err.message);
+  }
+})();
