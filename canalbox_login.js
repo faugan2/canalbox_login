@@ -22,8 +22,8 @@ async function getSerialNumber() {
     console.log('\n🔍 Fetching device serial number...');
 
     const urls = [
-      'http://192.168.1.254:49152/gatedesc.xml',
-      'http://192.168.1.254:49153/gatedesc.xml'
+      {id:1,url:'http://192.168.1.254:49152/gatedesc.xml',port:49152},
+      {id:2,url:'http://192.168.1.254:49153/gatedesc.xml',port:49153}
     ];
 
     let gateDescXml = null;
@@ -31,13 +31,13 @@ async function getSerialNumber() {
     // Try both URLs
     for (const url of urls) {
       try {
-        console.log(`   Trying ${url}...`);
-        const response = await axios.get(url, { timeout: 5000 });
+        console.log(`   Trying ${url?.port}...`);
+        const response = await axios.get(url?.url, { timeout: 5000 });
         gateDescXml = response.data;
-        console.log(`   ✅ Found at ${url}`);
+        console.log(`   ✅ Found at ${url?.port}`);
         break;
       } catch (err) {
-        console.log(`   ❌ Failed at ${url}`);
+        //console.log(`   ❌ Failed at ${url}`);
         continue;
       }
     }
@@ -70,6 +70,7 @@ async function getSerialNumber() {
 async function login() {
   try {
     if (!SERIAL) {
+      //SERIAL="ALCLb26ccc9b"
       console.log('❌ Serial number not set. Please fetch it first.');
       return;
     }

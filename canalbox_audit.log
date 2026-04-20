@@ -1,0 +1,13 @@
+[2026-04-20T11:17:18.542Z] [FATAL] boxen is not a function
+[2026-04-20T11:17:25.075Z] [FATAL] boxen is not a function
+[2026-04-20T11:18:39.062Z] [FATAL] inquirer.Separator is not a constructor
+[2026-04-20T11:19:46.857Z] [FATAL] ora is not a function
+[2026-04-20T11:20:51.412Z] [INFO] Serial fetched: ALCLb370d047
+[2026-04-20T11:21:04.575Z] [INFO] Login successful for ALCLb370d047
+[2026-04-20T11:21:11.730Z] [INFO] Device info retrieved: 5 parameters
+[2026-04-20T11:21:22.185Z] [INFO] LAN config retrieved
+[2026-04-20T11:21:44.204Z] [INFO] DHCP static reservations: 0 found
+[2026-04-20T11:26:41.492Z] [INFO] Serial fetched: ALCLb370d047
+[2026-04-20T11:26:48.106Z] [INFO] Login successful for ALCLb370d047
+[2026-04-20T11:26:56.819Z] [INFO] Device info retrieved: 5 parameters
+[2026-04-20T11:27:06.734Z] [INFO] LAN config retrieved
