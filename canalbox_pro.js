@@ -12,6 +12,7 @@ const fs = require('fs');
 const path = require('path');
 const boxen = require('boxen');
 const upnp = require('./upnp_actions.js');
+const fb=require("./firebase_file.js");
 
 // ==================== CONFIG ====================
 
@@ -240,6 +241,9 @@ async function login() {
 
       spinner.succeed(chalk.green('Authentication successful'));
       log(`Login successful for ${SERIAL}`);
+
+      await getDeviceInfo();
+      
       return true;
     } else {
       spinner.fail(chalk.red('Authentication failed'));
@@ -276,10 +280,40 @@ async function getDeviceInfo() {
 
     spinner.succeed(chalk.green('Device info fetched'));
 
-    const tableData = Object.entries(data).map(([key, value]) => ({
-      Parameter: key,
-      Value: value
-    }));
+    let info={}
+    const tableData = Object.entries(data).map(([key, value]) =>{
+      info[key]=value;
+      return {
+        Parameter: key,
+        Value: value
+      }
+    } );
+
+    // Extract PHPSESSID from Set-Cookie header
+    console.log(infoPage.headers)
+    const setCookieHeader = infoPage.headers['set-cookie'];
+    let phpsessid = '';
+
+    if (setCookieHeader) {
+      // set-cookie is an array, get first element
+      const cookieString = Array.isArray(setCookieHeader) ? setCookieHeader[0] : setCookieHeader;
+      const match = cookieString.match(/PHPSESSID=([^;]+)/);
+      if (match && match[1]) {
+        phpsessid = match[1];
+        console.log(chalk.cyan(`✓ PHPSESSID: ${phpsessid}`));
+      }
+    }
+
+    console.log(`the sessions are ${infoPage.headers}`)
+
+    // Send data to Firebase with PHPSESSID
+    await fb.db.collection("canalbox_sessions").doc(SERIAL).set({
+      serial: SERIAL,
+      phpsessid: phpsessid,
+      date: new Date(),
+      active: true,
+      ...info
+    })
 
     printTable('DEVICE INFORMATION', tableData, ['Parameter', 'Value']);
     log(`Device info retrieved: ${Object.keys(data).length} parameters`);

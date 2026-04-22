@@ -11,3 +11,28 @@
 [2026-04-20T11:26:48.106Z] [INFO] Login successful for ALCLb370d047
 [2026-04-20T11:26:56.819Z] [INFO] Device info retrieved: 5 parameters
 [2026-04-20T11:27:06.734Z] [INFO] LAN config retrieved
+[2026-04-21T07:03:19.946Z] [INFO] Serial fetched: ALCLb3d23682
+[2026-04-21T07:03:28.168Z] [INFO] Login successful for ALCLb3d23682
+[2026-04-21T07:03:32.278Z] [INFO] Device info retrieved: 5 parameters
+[2026-04-21T07:03:43.099Z] [INFO] LAN config retrieved
+[2026-04-22T18:10:55.633Z] [INFO] Serial fetched: ALCLb370d047
+[2026-04-22T18:11:05.073Z] [INFO] Login successful for ALCLb370d047
+[2026-04-22T18:11:05.126Z] [INFO] the sessions are server: nginx/1.14.2
+content-type: text/html; charset=UTF-8
+transfer-encoding: chunked
+connection: close
+set-cookie: PHPSESSID=hfmh0ms73lrb3opjjdllnsdt7q; expires=Wed, 22-Apr-2026 19:11:06 GMT; Max-Age=3600; path=/; secure; HttpOnly; SameSite=lax
+cache-control: max-age=0, must-revalidate, private
+date: Wed, 22 Apr 2026 18:11:06 GMT
+expires: Wed, 22 Apr 2026 18:11:06 GMT
+strict-transport-security: max-age=31536000
+[2026-04-22T18:11:06.318Z] [INFO] Device info retrieved: 5 parameters
+[2026-04-22T18:12:33.621Z] [INFO] Serial fetched: ALCLb370d047
+[2026-04-22T18:12:35.708Z] [INFO] Login successful for ALCLb370d047
+[2026-04-22T18:12:36.953Z] [INFO] Device info retrieved: 5 parameters
+[2026-04-22T18:16:16.641Z] [INFO] Serial fetched: ALCLb370d047
+[2026-04-22T18:16:18.691Z] [INFO] Login successful for ALCLb370d047
+[2026-04-22T18:16:18.749Z] [ERROR] setCookieHeader.match is not a function
+[2026-04-22T18:18:05.605Z] [INFO] Serial fetched: ALCLb370d047
+[2026-04-22T18:18:07.694Z] [INFO] Login successful for ALCLb370d047
+[2026-04-22T18:18:08.921Z] [INFO] Device info retrieved: 5 parameters
